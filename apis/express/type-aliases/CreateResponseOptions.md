@@ -14,4 +14,4 @@ Options of `createResponse` function.
 
 ### B
 
-`B` *extends* `BodyInit` = `BodyInit`
+`B` _extends_ `BodyInit` = `BodyInit`

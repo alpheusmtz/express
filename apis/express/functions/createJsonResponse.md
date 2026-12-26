@@ -3,7 +3,10 @@
 # Function: createJsonResponse()
 
 ```ts
-function createJsonResponse<D>(res, options?): Response<JsonResponse<D>, Record<string, any>>;
+function createJsonResponse<D>(
+    res,
+    options?,
+): Response<JsonResponse<D>, Record<string, any>>;
 ```
 
 Defined in: [packages/express/src/response/json/index.ts:106](https://github.com/jderstd/express/blob/50e254af7196cadb4280164f2cdb86c97b55ba12/packages/express/src/response/json/index.ts#L106)

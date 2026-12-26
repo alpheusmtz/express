@@ -46,9 +46,7 @@ import { createResponse } from "@jderstd/express";
 const route = (req, res) => {
     createResponse(res, {
         status: 404,
-        headers: [
-            ["Content-Type", "text/plain"],
-        ],
+        headers: [["Content-Type", "text/plain"]],
         body: "Not Found",
     });
 };
@@ -64,9 +62,7 @@ import { createResponse } from "@jderstd/express";
 const route = (req: Request, res: Response): void => {
     createResponse(res, {
         status: 404,
-        headers: [
-            ["Content-Type", "text/plain"],
-        ],
+        headers: [["Content-Type", "text/plain"]],
         body: "Not Found",
     });
 };
@@ -76,7 +72,7 @@ const route = (req: Request, res: Response): void => {
 
 ### B
 
-`B` *extends* `BodyInit`
+`B` _extends_ `BodyInit`
 
 ## Parameters
 

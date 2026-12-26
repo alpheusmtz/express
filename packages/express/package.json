@@ -3,26 +3,32 @@
     "version": "0.2.0",
     "description": "A response builder for Express",
     "keywords": [
-        "jder",
         "express",
+        "javascript",
+        "jder",
+        "js",
         "response",
         "ts",
-        "typescript",
-        "js",
-        "javascript"
+        "typescript"
     ],
     "homepage": "https://github.com/jderstd/express",
     "bugs": "https://github.com/jderstd/express/issues",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/jderstd/express.git",
-        "directory": "packages/express"
-    },
     "license": "MIT",
     "author": {
         "name": "Alpheus",
         "email": "contact@alphe.us"
     },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/jderstd/express.git",
+        "directory": "packages/express"
+    },
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/response.js",
+    "module": "./dist/response.mjs",
+    "types": "./dist/response.d.ts",
     "exports": {
         ".": {
             "types": "./dist/index.d.ts",
@@ -31,12 +37,6 @@
         },
         "./package.json": "./package.json"
     },
-    "main": "./dist/response.js",
-    "module": "./dist/response.mjs",
-    "types": "./dist/response.d.ts",
-    "files": [
-        "dist"
-    ],
     "dependencies": {
         "@jderstd/core": "~0.5.0"
     },

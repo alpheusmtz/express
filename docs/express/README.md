@@ -63,8 +63,8 @@ The `errorRequestHandler` return JSON response when an error occurs.
 ```js
 // JavaScript
 
-import express from "express";
 import { errorRequestHandler } from "@jderstd/express";
+import express from "express";
 
 const app = express();
 
@@ -76,8 +76,8 @@ app.onError(onErrorHandler());
 
 import type { Express } from "express";
 
-import express from "express";
 import { errorRequestHandler } from "@jderstd/express";
+import express from "express";
 
 const app: Express = express();
 

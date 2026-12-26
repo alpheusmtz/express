@@ -10,15 +10,15 @@ enum ResponseErrorCode {
     Server = "server",
 }
 
+const RESPONSE_ERROR_MESSAGES: Record<ResponseErrorCode, string> = {
+    [ResponseErrorCode.Server]: "Internal server error",
+};
+
 /**
  * Get response error message by code.
  */
 const getResponseErrorMessage = (code: ResponseErrorCode): string => {
-    switch (code) {
-        case ResponseErrorCode.Server: {
-            return "Internal server error";
-        }
-    }
+    return RESPONSE_ERROR_MESSAGES[code];
 };
 
 export { getResponseErrorMessage, ResponseErrorCode };

@@ -3,11 +3,12 @@ import type { ErrorRequestHandler } from "express";
 import { ResponseErrorCode } from "#/response/error";
 import { createJsonResponse } from "#/response/json";
 
-/** Options for `errorRequestHandler` function. */
+/**
+ * Options for `errorRequestHandler` function.
+ */
 type ErrorRequestHandlerOptions = {
     /**
-     * Whether show more information.
-     * By default, it's `false`.
+     * Whether show more information. By default, it's `false`.
      */
     verbose?: boolean;
 };
@@ -92,10 +93,14 @@ const errorRequestHandler = (
             errors: [
                 {
                     code: ResponseErrorCode.Server,
-                    ...(options?.verbose && {
-                        message:
-                            err instanceof Error ? err.message : String(err),
-                    }),
+                    ...(options?.verbose === true
+                        ? {
+                              message:
+                                  err instanceof Error
+                                      ? err.message
+                                      : String(err),
+                          }
+                        : {}),
                 },
             ],
         });

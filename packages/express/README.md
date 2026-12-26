@@ -15,7 +15,7 @@ import { createJsonResponse } from "@jderstd/express";
 
 const route = (req: Request, res: Response): Response => {
     return createJsonResponse(res);
-}
+};
 ```
 
 And the response will be shown as below:

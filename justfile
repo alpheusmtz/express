@@ -1,8 +1,8 @@
 set shell := ["bash", "-cu"]
 set windows-shell := ["pwsh", "-Command"]
 
-tsc := "pnpm exec tsgo"
-biome := "pnpm exec biome"
+oxfmt := "pnpm exec oxfmt"
+oxlint := "pnpm exec oxlint"
 tsdown := "pnpm exec tsdown"
 vitest := "pnpm exec vitest"
 typedoc := "pnpm exec typedoc"
@@ -27,7 +27,7 @@ i:
 
 # Format code
 fmt:
-    {{biome}} check --write .
+    {{oxfmt}}
 
 # Lint code with ls-lint
 ls-lint:
@@ -41,19 +41,15 @@ lslint:
 typos:
     typos
 
-# Lint code with TypeScript Compiler
-tsc:
-    cd ./{{express}} && {{tsc}} --noEmit
-
 # Lint code
 lint:
     just lslint
     just typos
-    just tsc
+    {{oxlint}}
 
-# Lint code with Biome
-lint-biome:
-    {{biome}} lint .
+# Fix lint issues with Oxlint
+lint-fix:
+    {{oxlint}} --fix --fix-suggestions --fix-dangerously
 
 # Build package
 build:

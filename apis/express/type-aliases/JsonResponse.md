@@ -28,7 +28,7 @@ Defined in: node\_modules/.pnpm/@jderstd+core@0.5.0/node\_modules/@jderstd/core/
 
 Requested information for the response when `success` is `true`.
 
-***
+---
 
 ### errors
 
@@ -40,7 +40,7 @@ Defined in: node\_modules/.pnpm/@jderstd+core@0.5.0/node\_modules/@jderstd/core/
 
 A list of errors for the response when `success` is `false`.
 
-***
+---
 
 ### success
 
