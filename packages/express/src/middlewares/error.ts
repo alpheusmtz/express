@@ -1,4 +1,9 @@
-import type { ErrorRequestHandler } from "express";
+import type {
+    ErrorRequestHandler,
+    NextFunction,
+    Request,
+    Response,
+} from "express";
 
 import { ResponseErrorCode } from "#/response/error";
 import { createJsonResponse } from "#/response/json";
@@ -8,7 +13,7 @@ import { createJsonResponse } from "#/response/json";
  */
 type ErrorRequestHandlerOptions = {
     /**
-     * Whether show more information. By default, it's `false`.
+     * Whether to show more information. By default, it is `false`.
      */
     verbose?: boolean;
 };
@@ -87,8 +92,13 @@ type ErrorRequestHandlerOptions = {
 const errorRequestHandler = (
     options?: ErrorRequestHandlerOptions,
 ): ErrorRequestHandler => {
-    return (err, _req, res, _next) => {
-        return createJsonResponse(res, {
+    return (
+        err: unknown,
+        _req: Request,
+        res: Response,
+        _next: NextFunction,
+    ): void => {
+        createJsonResponse(res, {
             status: 500,
             errors: [
                 {

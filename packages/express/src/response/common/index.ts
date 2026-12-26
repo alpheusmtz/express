@@ -1,4 +1,7 @@
-import type { CreateResponseStructOptions } from "@jderstd/core/response/common/struct";
+import type {
+    CreateResponseStructOptions,
+    ResponseStruct,
+} from "@jderstd/core/response/common/struct";
 import type { Response } from "express";
 
 import { createResponseStruct } from "@jderstd/core/response/common/struct";
@@ -74,7 +77,9 @@ const createResponse = <B extends BodyInit>(
     res: Response,
     options?: CreateResponseOptions<B>,
 ): Response<B, Record<string, any>> => {
-    const { status, headers, body } = createResponseStruct(options);
+    const { status, headers, body }: ResponseStruct<B> =
+        createResponseStruct(options);
+
     return res
         .status(status)
         .setHeaders(new Map(headers))

@@ -1,5 +1,8 @@
 import type { JsonResponse } from "@jderstd/core";
-import type { CreateJsonResponseStructOptions } from "@jderstd/core/response/json/struct";
+import type {
+    CreateJsonResponseStructOptions,
+    JsonResponseStruct,
+} from "@jderstd/core/response/json/struct";
 import type { Response } from "express";
 
 import { createJsonResponseStruct } from "@jderstd/core/response/json/struct";
@@ -109,7 +112,9 @@ const createJsonResponse = <D = unknown>(
     res: Response,
     options?: CreateJsonResponseOptions<D>,
 ): Response<JsonResponse<D>, Record<string, any>> => {
-    const { status, headers, json } = createJsonResponseStruct<D>(options);
+    const { status, headers, json }: JsonResponseStruct<D> =
+        createJsonResponseStruct<D>(options);
+
     return res
         .status(status)
         .setHeaders(new Map(headers))
