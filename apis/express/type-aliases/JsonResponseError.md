@@ -22,7 +22,7 @@ Defined in: node\_modules/.pnpm/@jderstd+core@0.5.0/node\_modules/@jderstd/core/
 
 Code representing the error.
 
-***
+---
 
 ### message
 
@@ -34,7 +34,7 @@ Defined in: node\_modules/.pnpm/@jderstd+core@0.5.0/node\_modules/@jderstd/core/
 
 Detail of the error.
 
-***
+---
 
 ### path
 

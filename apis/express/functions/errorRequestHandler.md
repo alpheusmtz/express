@@ -18,9 +18,9 @@ Following response could be returned on error:
     "success": false,
     "errors": [
         {
-            "code": "server"
-        }
-    ]
+            "code": "server",
+        },
+    ],
 }
 ```
 
@@ -31,8 +31,8 @@ Basic example of using `errorRequestHandler` handler:
 ```js
 // JavaScript
 
-import express from "express";
 import { errorRequestHandler } from "@jderstd/express";
+import express from "express";
 
 const app = express();
 
@@ -44,8 +44,8 @@ app.use(errorRequestHandler());
 
 import type { Express } from "express";
 
-import express from "express";
 import { errorRequestHandler } from "@jderstd/express";
+import express from "express";
 
 const app: Express = express();
 
@@ -57,8 +57,8 @@ Show more information with `verbose` option:
 ```js
 // JavaScript
 
-import express from "express";
 import { errorRequestHandler } from "@jderstd/express";
+import express from "express";
 
 const app = express();
 
@@ -70,8 +70,8 @@ app.use(errorRequestHandler({ verbose: true }));
 
 import type { Express } from "express";
 
-import express from "express";
 import { errorRequestHandler } from "@jderstd/express";
+import express from "express";
 
 const app: Express = express();
 

@@ -1,9 +1,14 @@
-import type { CreateResponseStructOptions } from "@jderstd/core/response/common/struct";
+import type {
+    CreateResponseStructOptions,
+    ResponseStruct,
+} from "@jderstd/core/response/common/struct";
 import type { Response } from "express";
 
 import { createResponseStruct } from "@jderstd/core/response/common/struct";
 
-/** Options of `createResponse` function. */
+/**
+ * Options of `createResponse` function.
+ */
 type CreateResponseOptions<B extends BodyInit = BodyInit> =
     CreateResponseStructOptions<B>;
 
@@ -46,9 +51,7 @@ type CreateResponseOptions<B extends BodyInit = BodyInit> =
  * const route = (req, res) => {
  *     createResponse(res, {
  *         status: 404,
- *         headers: [
- *             ["Content-Type", "text/plain"],
- *         ],
+ *         headers: [["Content-Type", "text/plain"]],
  *         body: "Not Found",
  *     });
  * };
@@ -64,9 +67,7 @@ type CreateResponseOptions<B extends BodyInit = BodyInit> =
  * const route = (req: Request, res: Response): void => {
  *     createResponse(res, {
  *         status: 404,
- *         headers: [
- *             ["Content-Type", "text/plain"],
- *         ],
+ *         headers: [["Content-Type", "text/plain"]],
  *         body: "Not Found",
  *     });
  * };
@@ -76,8 +77,13 @@ const createResponse = <B extends BodyInit>(
     res: Response,
     options?: CreateResponseOptions<B>,
 ): Response<B, Record<string, any>> => {
-    const { status, headers, body } = createResponseStruct(options);
-    return res.status(status).setHeaders(new Map(headers)).send(body);
+    const { status, headers, body }: ResponseStruct<B> =
+        createResponseStruct(options);
+
+    return res
+        .status(status)
+        .setHeaders(new Map(headers))
+        .send(body) as Response<B, Record<string, any>>;
 };
 
 export type { CreateResponseOptions };

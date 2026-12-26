@@ -7,18 +7,18 @@
         "start": "node ./dist/index.js",
         "": ""
     },
-    "nodemonConfig": {
-        "watch": [
-            "src"
-        ],
-        "exec": "tsdown -c tsdown.config.js && node ./dist/index.js",
-        "ext": "ts,js,json"
-    },
     "dependencies": {
         "@jderstd/express": "workspace:*",
         "express": "catalog:dev"
     },
     "devDependencies": {
         "nodemon": "catalog:example"
+    },
+    "nodemonConfig": {
+        "exec": "tsdown -c tsdown.config.js && node ./dist/index.js",
+        "ext": "ts,js,json",
+        "watch": [
+            "src"
+        ]
     }
 }

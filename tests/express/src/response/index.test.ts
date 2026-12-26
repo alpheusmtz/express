@@ -86,9 +86,7 @@ describe("createJsonResponse test", (): void => {
 
         expect(res.status).toBe(200);
 
-        expect(res.headers["set-cookie"]).toStrictEqual([
-            "key=value; Path=/",
-        ]);
+        expect(res.headers["set-cookie"]).toStrictEqual(["key=value; Path=/"]);
 
         expect(JSON.parse(res.text)).toStrictEqual({
             success: true,
